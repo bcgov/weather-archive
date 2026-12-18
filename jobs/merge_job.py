@@ -2,6 +2,7 @@ import json
 import os
 from datetime import datetime
 import boto3
+import certifi
 
 def load_from_s3(s3_client, bucket, key):
     """Download and load JSON from S3."""
@@ -87,7 +88,8 @@ def main():
         's3',
         endpoint_url=endpoint_url,
         aws_access_key_id=access_key,
-        aws_secret_access_key=secret_key
+        aws_secret_access_key=secret_key,
+        verify=certifi.where()
     )
 
     print(f"\nDownloading {file1_name}...")
